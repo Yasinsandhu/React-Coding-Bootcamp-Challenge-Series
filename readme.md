@@ -59,7 +59,7 @@
 
 ## 04 - Live Character Counter
 
-- Status: In Progress
+- Status: COMPLETED
 - Difficulty: Beginner
 
 ### Concepts Practiced
@@ -80,4 +80,4 @@
 - Show warning after 90 characters
 - Prevent typing beyond 100 characters
 
-### 
+###
