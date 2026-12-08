@@ -2,7 +2,7 @@
 
 ## 01 - Product Quantity Selector
 
-- Status: In Progress
+- Status: COMPLETED
 - Concepts: useState, Events, Conditional Logic
 - Requirements:
   - Increase quantity
