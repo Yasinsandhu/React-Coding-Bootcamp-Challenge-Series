@@ -35,7 +35,7 @@
 
 ## 03 - Form Input Validation
 
-- Status: In Progress
+- Status: COMPLETED
 
 ### Concepts Practiced
 
@@ -55,6 +55,29 @@
 - Show success message for valid input
 - Update validation when input changes
 
-### Learning
+###
 
-(To be updated after completion)
+## 04 - Live Character Counter
+
+- Status: In Progress
+- Difficulty: Beginner
+
+### Concepts Practiced
+
+- useState
+- Controlled Textarea
+- onChange
+- String.length
+- Derived Values
+- Conditional Rendering
+
+### Requirements
+
+- Textarea for user input
+- Maximum character limit: 100
+- Live character count (e.g. 25 / 100)
+- Display remaining characters
+- Show warning after 90 characters
+- Prevent typing beyond 100 characters
+
+### 
