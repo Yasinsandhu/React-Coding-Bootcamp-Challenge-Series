@@ -81,3 +81,33 @@
 - Prevent typing beyond 100 characters
 
 ###
+
+## 05 - Password Strength Checker
+
+- Status: COMPLETED
+- Difficulty: Beginner to Intermediate
+
+### Concepts Practiced
+
+- useState
+- Controlled Inputs
+- Conditional Rendering
+- String Methods
+- if / else
+- Derived Values
+- Dynamic CSS Classes
+
+### Requirements
+
+- Password input field
+- Update password state on typing
+- Weak: Password has fewer than 8 characters
+- Medium: At least 8 characters
+- Strong: At least 8 characters + uppercase + lowercase + number
+- Change strength indicator color:
+  - Weak: Red
+  - Medium: Orange
+  - Strong: Green
+- Hide strength message when input is empty
+
+###
