@@ -14,9 +14,10 @@
 
 ## 02 - Password Visibility Toggle
 
-- Status: In Progress
+- Status: COMPLETED
 
-### Concepts Practiced 
+### Concepts Practiced
+
 - useState
 - Boolean State
 - Click Events
@@ -29,6 +30,30 @@
 - Show password on button click
 - Hide password on next click
 - Toggle button text between Show and Hide
+
+###
+
+## 03 - Form Input Validation
+
+- Status: In Progress
+
+### Concepts Practiced
+
+- useState
+- Controlled Inputs
+- onChange
+- onSubmit
+- Conditional Rendering
+- String Methods
+
+### Requirements
+
+- Name input field
+- Submit button
+- Show error if input is empty
+- Show error if name has fewer than 3 characters
+- Show success message for valid input
+- Update validation when input changes
 
 ### Learning
 
