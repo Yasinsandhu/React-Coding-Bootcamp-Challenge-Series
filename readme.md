@@ -10,6 +10,26 @@
   - Minimum quantity: 1
   - Calculate total price
 
+###
+
+## 02 - Password Visibility Toggle
+
+- Status: In Progress
+
+### Concepts Practiced 
+- useState
+- Boolean State
+- Click Events
+- Conditional Rendering
+- Input Type
+
+### Requirements
+
+- Password input field
+- Show password on button click
+- Hide password on next click
+- Toggle button text between Show and Hide
+
 ### Learning
 
 (To be updated after completion)
