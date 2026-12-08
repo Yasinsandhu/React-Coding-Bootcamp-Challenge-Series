@@ -111,3 +111,34 @@
 - Hide strength message when input is empty
 
 ###
+
+# 06 - Live Search & Filter
+
+- **Status:** In Progress
+
+## Concepts Practiced
+
+- useState
+- Controlled Inputs
+- Arrays of Objects
+- filter()
+- includes()
+- toLowerCase()
+- map()
+- Keys
+- Conditional Rendering
+- Derived Values
+
+## Requirements
+
+- Create an array of 6 contacts.
+- Each contact should have an id, name, and email.
+- Display all 6 contacts when the search input is empty.
+- Create a search input.
+- Filter contacts live while typing.
+- Search contacts by name.
+- Make search case-insensitive.
+- Show all contacts when search is empty.
+- Display "No contacts found" when there are no matches.
+
+##
