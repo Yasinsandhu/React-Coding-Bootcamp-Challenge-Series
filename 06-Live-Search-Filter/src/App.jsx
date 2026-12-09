@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "./App.css";
 // contacts data
 const contacts = [
   {
@@ -37,29 +37,39 @@ const contacts = [
 const App = () => {
   const [searchTerm, setsearchTerm] = useState("");
 
-  const handleChange = (event) => {
-    setsearchTerm(event.target.value);
-  };
+  const filteredContact = contacts.filter((contact) =>
+    contact.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   return (
-    <div>
-      <div>
+    <div className="app">
+      <div className="contact-container">
         <div>
           <h1>Live Search</h1>
         </div>
 
         <div>
-          {contacts.map((contact) => (
-            <div key={contact.id}>
-              <p>{contact.name}</p>
-              <p>{contact.email}</p>
-            </div>
-          ))}
+          <input
+            className="search-input"
+            type="text"
+            placeholder="Search Contact"
+            onChange={(event) => setsearchTerm(event.target.value)}
+          />
         </div>
-
-        <div>
-          <input type="text" placeholder="Search Contact" />
-        </div>
+        <ul className="contact-list">
+          {filteredContact.length > 0 ? (
+            filteredContact.map((contact) => (
+              <li key={contact.id} className="contact-card">
+                <span className="name">{contact.name}</span>{" "}
+                <span className="email">{contact.email}</span>
+              </li>
+            ))
+          ) : searchTerm.trim() === "" ? (
+            ""
+          ) : (
+            <span className="no-results">"Contact Not Found"</span>
+          )}
+        </ul>
       </div>
     </div>
   );

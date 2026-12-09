@@ -114,7 +114,7 @@
 
 # 06 - Live Search & Filter
 
-- **Status:** In Progress
+- **Status:** COMPLETED
 
 ## Concepts Practiced
 
