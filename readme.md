@@ -142,3 +142,32 @@
 - Display "No contacts found" when there are no matches.
 
 ##
+
+# 07 - Simple Task Manager
+
+- **Status:** In Progress
+
+## Concepts Practiced
+
+- useState
+- Controlled Inputs
+- Arrays of Objects
+- map()
+- filter()
+- Object IDs
+- State Updates
+- Event Handlers
+- Conditional Rendering
+
+## Requirements
+
+- Create a task input field.
+- Add tasks using an Add button.
+- Display all tasks in a list.
+- Give every task a Delete button.
+- Delete only the selected task.
+- Prevent empty tasks.
+- Clear the input after adding a task.
+- Display "No tasks yet" when the list is empty.
+
+## 
