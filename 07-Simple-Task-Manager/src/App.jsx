@@ -8,7 +8,6 @@ const App = () => {
   const handleClick = () => {
     if (!taskInput.trim()) return;
     setTasks((oldTasks) => [...oldTasks, taskInput]);
-    setTaskInput("");
   };
   return (
     <div>
@@ -32,7 +31,11 @@ const App = () => {
         <div>
           <ul>
             {tasks.map((task, index) => (
-              <li key={index}>{task}</li>
+              <>
+                <li key={index}>
+                  {task} <button>Delete</button>
+                </li>
+              </>
             ))}
           </ul>
         </div>
