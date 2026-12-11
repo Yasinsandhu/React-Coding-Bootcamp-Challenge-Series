@@ -205,3 +205,34 @@ A simple app to track daily expenses.
 - Display "No expenses yet" when the list is empty.
 
 ##
+
+# 09 - Shopping Cart
+
+- **Status:** In Progress
+
+## Description
+A simple shopping cart where users can add products, manage quantities, and view the total price.
+
+## Concepts Practiced
+- useState
+- Arrays of Objects
+- map()
+- filter()
+- Event Handlers
+- Functional State Updates
+- Derived Values
+- Conditional Rendering
+- Component Thinking
+
+## Requirements
+- Display a list of products.
+- Each product should have a name and price.
+- Add products to the cart.
+- Display cart items.
+- Increase item quantity.
+- Decrease item quantity.
+- Remove items from the cart.
+- Calculate the total price.
+- Display an empty cart message when no items exist.
+
+## 
