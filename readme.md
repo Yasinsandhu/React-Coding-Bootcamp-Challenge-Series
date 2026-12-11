@@ -174,7 +174,7 @@
 
 # 08 - Simple Expense Tracker
 
-- **Status:** In Progress
+- **Status:** COMPLETED
 
 ## Description
 

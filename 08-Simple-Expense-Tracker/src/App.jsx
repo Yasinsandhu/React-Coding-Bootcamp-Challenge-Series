@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 const App = () => {
   const [expenseInput, setExpenseInput] = useState("");
@@ -38,12 +39,15 @@ const App = () => {
     0,
   );
   return (
-    <div>
+    <div className="app-container">
       <div>
         <div>
           <h3>Total: {total} </h3>{" "}
         </div>
-        <div>
+
+        <h2>Expenses</h2>
+
+        <div className="input-group">
           {/* {expense name input} */}
           <label htmlFor="expense-name">Expense Name</label>
           <input
@@ -63,21 +67,24 @@ const App = () => {
         </div>
 
         {/* {Add Expense Button */}
-        <div>
+        <div className="add-button">
           <button onClick={handleAddButton}>Add Expense</button>
         </div>
 
         {/* Display expenses */}
         <div>
           {expenses.length < 1 ? (
-            "No expenses yet"
+            <p className="empty-message">No expenses yet</p>
           ) : (
             <ul>
               {expenses.map((expense) => (
                 <li key={expense.id}>
-                  {expense.text}
-                  {expense.amount}
-                  <button onClick={() => handleDelete(expense.id)}>
+                  <p>{expense.text}</p>
+                  <p>{expense.amount}</p>
+                  <button
+                    className="delete-button"
+                    onClick={() => handleDelete(expense.id)}
+                  >
                     Delete
                   </button>
                 </li>
