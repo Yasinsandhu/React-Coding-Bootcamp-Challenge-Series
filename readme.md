@@ -145,7 +145,7 @@
 
 # 07 - Simple Task Manager
 
-- **Status:** In Progress
+- **Status:** COMPLETED
 
 ## Concepts Practiced
 
@@ -170,4 +170,38 @@
 - Clear the input after adding a task.
 - Display "No tasks yet" when the list is empty.
 
-## 
+##
+
+# 08 - Simple Expense Tracker
+
+- **Status:** In Progress
+
+## Description
+
+A simple app to track daily expenses.
+
+## Concepts Practiced
+
+- useState
+- Controlled Inputs
+- Arrays of Objects
+- map()
+- filter()
+- Event Handlers
+- Derived Values
+- Conditional Rendering
+- Form Validation
+
+## Requirements
+
+- Add an expense name.
+- Add an expense amount.
+- Display all expenses.
+- Delete individual expenses.
+- Calculate and display total expenses.
+- Prevent empty expense names.
+- Prevent invalid or negative amounts.
+- Clear inputs after adding an expense.
+- Display "No expenses yet" when the list is empty.
+
+##
