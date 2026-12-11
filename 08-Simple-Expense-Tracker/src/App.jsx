@@ -8,19 +8,30 @@ const App = () => {
   const [expenses, setExpenses] = useState([]);
 
   console.log(expenses);
-  3;
+
   const handleAddButton = () => {
-    setExpenses((oldExpense) => [
-      ...oldExpense,
-      {
-        id: Date.now(),
-        text: expenseInput,
-        amount: Number(amountInput),
-      },
-    ]);
-    setExpenseInput("");
-    setAmountInput("");
+    if (expenseInput.trim() === "" || amountInput.trim() === "") {
+      alert("both field must be filled");
+    } else if (amountInput <= 0) {
+      alert("Please Enter Valid Amount");
+    } else {
+      setExpenses((oldExpense) => [
+        ...oldExpense,
+        {
+          id: Date.now(),
+          text: expenseInput,
+          amount: Number(amountInput),
+        },
+      ]);
+      setExpenseInput("");
+      setAmountInput("");
+    }
   };
+
+  const handleDelete = (idToRemove) =>
+    setExpenses((oldExpense) =>
+      oldExpense.filter((expense) => expense.id !== idToRemove),
+    );
 
   const total = expenses.reduce(
     (acc, currentValue) => acc + currentValue.amount,
@@ -58,14 +69,21 @@ const App = () => {
 
         {/* Display expenses */}
         <div>
-          <ul>
-            {expenses.map((expense) => (
-              <p>
-                {expense.text}
-                {expense.amount}
-              </p>
-            ))}
-          </ul>
+          {expenses.length < 1 ? (
+            "No expenses yet"
+          ) : (
+            <ul>
+              {expenses.map((expense) => (
+                <li key={expense.id}>
+                  {expense.text}
+                  {expense.amount}
+                  <button onClick={() => handleDelete(expense.id)}>
+                    Delete
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>
