@@ -49,6 +49,12 @@ const App = () => {
     );
   };
 
+  const handleRemoveItem = (itemToRemove) => {
+    setCartItems((prevCart) =>
+      prevCart.filter((item) => item.id !== itemToRemove.id),
+    );
+  };
+
   // UI
   return (
     <div>
@@ -58,28 +64,42 @@ const App = () => {
       </div>
 
       <ul>
-        {cartItems.map((item) => (
-          <li key={item.id}>
-            {item.name}
-            <p>Price: {item.price}</p>
-            <p>Quantity: {item.quantity}</p>
-            <button
-              onClick={() => {
-                handleIncreaseQuantity(item);
-              }}
-            >
-              Increase
-            </button>
+        {" "}
+        {cartItems.length > 0
+          ? cartItems.map((item) => (
+              <li key={item.id}>
+                {item.name}
+                <p>Price: {item.price}</p>
+                <p>Quantity: {item.quantity}</p>
+                {/* increase product button */}
+                <button
+                  onClick={() => {
+                    handleIncreaseQuantity(item);
+                  }}
+                >
+                  Increase
+                </button>
 
-            <button
-              onClick={() => {
-                handleDecreaseQuantity(item);
-              }}
-            >
-              Decrease
-            </button>
-          </li>
-        ))}
+                {/* Decrease product button */}
+                <button
+                  onClick={() => {
+                    handleDecreaseQuantity(item);
+                  }}
+                >
+                  Decrease
+                </button>
+
+                {/* Remove product button */}
+                <button
+                  onClick={() => {
+                    handleRemoveItem(item);
+                  }}
+                >
+                  Remove
+                </button>
+              </li>
+            ))
+          : "Empty"}
       </ul>
 
       <div>
