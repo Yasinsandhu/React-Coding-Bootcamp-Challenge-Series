@@ -22,11 +22,31 @@ const cartProducts = [
 const App = () => {
   // creating State with array
   const [cartItems, setCartItems] = useState([]);
-  console.log(cartItems);
+  console.log(`cart: ${cartItems}`);
 
   // Handle to add to cart button
   const handleAddToCart = (product) => {
     setCartItems((prevCart) => [...prevCart, { ...product, quantity: 1 }]);
+  };
+
+  const handleIncreaseQuantity = (selectedItem) => {
+    setCartItems((prevCart) =>
+      prevCart.map((cartItem) =>
+        cartItem.id === selectedItem.id
+          ? { ...cartItem, quantity: cartItem.quantity + 1 }
+          : cartItem,
+      ),
+    );
+  };
+
+  const handleDecreaseQuantity = (selectedItem) => {
+    setCartItems((prevCart) =>
+      prevCart.map((cartItem) =>
+        cartItem.id === selectedItem.id && cartItem.quantity > 1
+          ? { ...cartItem, quantity: cartItem.quantity - 1 }
+          : cartItem,
+      ),
+    );
   };
 
   // UI
@@ -43,7 +63,21 @@ const App = () => {
             {item.name}
             <p>Price: {item.price}</p>
             <p>Quantity: {item.quantity}</p>
-            <button>Increase</button>
+            <button
+              onClick={() => {
+                handleIncreaseQuantity(item);
+              }}
+            >
+              Increase
+            </button>
+
+            <button
+              onClick={() => {
+                handleDecreaseQuantity(item);
+              }}
+            >
+              Decrease
+            </button>
           </li>
         ))}
       </ul>
