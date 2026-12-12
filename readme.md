@@ -208,12 +208,14 @@ A simple app to track daily expenses.
 
 # 09 - Shopping Cart
 
-- **Status:** In Progress
+- **Status:** COMPLETED
 
 ## Description
+
 A simple shopping cart where users can add products, manage quantities, and view the total price.
 
 ## Concepts Practiced
+
 - useState
 - Arrays of Objects
 - map()
@@ -225,6 +227,7 @@ A simple shopping cart where users can add products, manage quantities, and view
 - Component Thinking
 
 ## Requirements
+
 - Display a list of products.
 - Each product should have a name and price.
 - Add products to the cart.
@@ -235,4 +238,4 @@ A simple shopping cart where users can add products, manage quantities, and view
 - Calculate the total price.
 - Display an empty cart message when no items exist.
 
-## 
+##
