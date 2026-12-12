@@ -49,11 +49,17 @@ const App = () => {
     );
   };
 
+  // Handle Remove selected item from cart
   const handleRemoveItem = (itemToRemove) => {
     setCartItems((prevCart) =>
       prevCart.filter((item) => item.id !== itemToRemove.id),
     );
   };
+
+  // Total Amount
+  const totalAmount = cartItems.reduce((totalAmount, cartItem) => {
+    return totalAmount + cartItem.quantity * cartItem.price;
+  }, 0);
 
   // UI
   return (
@@ -102,6 +108,10 @@ const App = () => {
           : "Empty"}
       </ul>
 
+      {/* Total Amount */}
+      <div>
+        <h3>Total: Rs. {totalAmount} </h3>
+      </div>
       <div>
         <ul>
           {/* pulling data/items from Product cart */}
