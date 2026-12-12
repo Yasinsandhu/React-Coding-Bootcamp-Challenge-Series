@@ -20,27 +20,43 @@ const cartProducts = [
 ];
 
 const App = () => {
-  const [cart, setCart] = useState([]);
-  console.log(cart);
+  // creating State with array
+  const [cartItems, setCartItems] = useState([]);
+  console.log(cartItems);
+
+  // Handle to add to cart button
   const handleAddToCart = (product) => {
-    setCart((prevCart) => [...prevCart, product]);
+    setCartItems((prevCart) => [...prevCart, { ...product, quantity: 1 }]);
   };
 
+  // UI
   return (
     <div>
       <div>
+        {/* Heading/Title */}
         <h3>Cart</h3>
-        {cart.map((product) => (
-          <p>{product.name}</p>
-        ))}
       </div>
+
+      <ul>
+        {cartItems.map((item) => (
+          <li key={item.id}>
+            {item.name}
+            <p>Price: {item.price}</p>
+            <p>Quantity: {item.quantity}</p>
+            <button>Increase</button>
+          </li>
+        ))}
+      </ul>
 
       <div>
         <ul>
+          {/* pulling data/items from Product cart */}
           {cartProducts.map((product) => (
             <li key={product.id}>
               <p>{product.name}</p>
               <p>{product.price}</p>
+
+              {/* add item button */}
               <button onClick={() => handleAddToCart(product)}>
                 Add to Cart
               </button>
