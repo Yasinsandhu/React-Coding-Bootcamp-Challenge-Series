@@ -60,18 +60,51 @@ const App = () => {
   // Handle Submit / Add Product Button
   const handleSubmit = (event) => {
     event.preventDefault();
-    setProducts((prevProducts) => [
-      ...prevProducts,
-      {
-        id: Date.now(),
-        name: productName,
-        price: Number(productPrice),
-        stock: Number(productStock),
-      },
-    ]);
-    setProductName("");
-    setProductPrice("");
-    setProductStock("");
+    if (!productName.trim() || !productPrice.trim() || !productStock.trim()) {
+      alert("please fill all fields");
+      return;
+    }
+    {
+      setProducts((prevProducts) => [
+        ...prevProducts,
+        {
+          id: Date.now(),
+          name: productName,
+          price: Number(productPrice),
+          stock: Number(productStock),
+        },
+      ]);
+      setProductName("");
+      setProductPrice("");
+      setProductStock("");
+    }
+  };
+
+  // Delete button/Remove item from array and UI
+  const handleDelete = (idToDelete) => {
+    setProducts((prevProducts) =>
+      prevProducts.filter((item) => item.id !== idToDelete),
+    );
+  };
+
+  // Handle Increase Button / Increase Stock
+  const handleIncreaseStock = (selectedItem) => {
+    setProducts((prevProducts) =>
+      prevProducts.map((item) =>
+        item.id === selectedItem ? { ...item, stock: item.stock + 1 } : item,
+      ),
+    );
+  };
+
+  // Handle Decrease Button / Decrease Stock
+  const handleDecreaseStock = (selectedItem) => {
+    setProducts((prevProducts) =>
+      prevProducts.map((item) =>
+        item.id === selectedItem && item.stock > 0
+          ? { ...item, stock: item.stock - 1 }
+          : item,
+      ),
+    );
   };
 
   return (
@@ -82,6 +115,34 @@ const App = () => {
           <li key={product.id}>
             <p>{product.name}</p>
             <p>{product.price}</p>
+            <p>{product.stock}</p>
+
+            {/* Increase + Stock Button */}
+            <button
+              onClick={() => {
+                handleIncreaseStock(product.id);
+              }}
+            >
+              ➕
+            </button>
+
+            {/* Decrease - Stock Button */}
+            <button
+              onClick={() => {
+                handleDecreaseStock(product.id);
+              }}
+            >
+              ➖
+            </button>
+
+            {/* Delete Button UI */}
+            <button
+              onClick={() => {
+                handleDelete(product.id);
+              }}
+            >
+              Delete
+            </button>
           </li>
         ))}
       </ul>
