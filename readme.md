@@ -239,3 +239,42 @@ A simple shopping cart where users can add products, manage quantities, and view
 - Display an empty cart message when no items exist.
 
 ##
+
+# 10 - Product Inventory Manager
+
+- **Status:** In Progress
+
+## Description
+
+A product inventory management app where users
+can manage products and track available stock.
+
+## Concepts Practiced
+
+- useState
+- Arrays of Objects
+- map()
+- filter()
+- some()
+- reduce()
+- Event Handlers
+- Functional State Updates
+- Controlled Inputs
+- Conditional Rendering
+- Derived Values
+
+## Requirements
+
+- Display all products.
+- Add a new product.
+- Each product should have an ID, name, price and stock.
+- Prevent empty product names.
+- Delete a product.
+- Increase product stock.
+- Decrease product stock.
+- Prevent stock from going below zero.
+- Search products by name.
+- Display total number of products.
+- Display total available stock.
+
+##
