@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "./App.css";
 // Product data
 const productsData = [
   {
@@ -123,54 +123,84 @@ const App = () => {
   }, 0);
 
   return (
-    <div>
-      <h3>Product Inventory Manager</h3>
+    <div className="inventory-app">
+      <h3 className="page-title">Product Inventory Manager</h3>
+
       {/* Total Number of Products */}
-      <p>Total Stock: {products.length}</p>
-      <p>Available Stock: {totalStock}</p>
+      <div className="stats-container">
+        <p className="stat-card">Total Products: {products.length}</p>
+        <p className="stat-card">Available Stock: {totalStock}</p>
+      </div>
+
+      {/* Seach Box Input */}
+      <div className="search-section">
+        <input
+          className="search-input"
+          onChange={(event) => setSearchInput(event.target.value)}
+          placeholder="Seach Product Here"
+          type="text"
+        />
+      </div>
+
       {/* Displaying products on page/UI */}
-      <ul>
-        {filteredProducts.map((product) => (
-          <li key={product.id}>
-            <p>{product.name}</p>
-            <p>{product.price}</p>
-            <p>{product.stock}</p>
+      {filteredProducts.length > 0 ? (
+        <ul className="product-list">
+          {filteredProducts.map((product) => (
+            <li className="product-row" key={product.id}>
+              <p className="product-name">{product.name}</p>
+              <p className="product-price">
+                Price: {product.price.toLocaleString("en-PK")}
+              </p>
+              <p className="product-stock">Stock: {product.stock}</p>
+              <div className="action-buttons">
+                {/* Increase + Stock Button */}
+                <button
+                  className="increase-btn"
+                  onClick={() => {
+                    handleIncreaseStock(product.id);
+                  }}
+                >
+                  ➕
+                </button>
 
-            {/* Increase + Stock Button */}
-            <button
-              onClick={() => {
-                handleIncreaseStock(product.id);
-              }}
-            >
-              ➕
-            </button>
+                {/* Decrease - Stock Button */}
+                <button
+                  className="decrease-btn"
+                  onClick={() => {
+                    handleDecreaseStock(product.id);
+                  }}
+                >
+                  ➖
+                </button>
 
-            {/* Decrease - Stock Button */}
-            <button
-              onClick={() => {
-                handleDecreaseStock(product.id);
-              }}
-            >
-              ➖
-            </button>
-
-            {/* Delete Button UI */}
-            <button
-              onClick={() => {
-                handleDelete(product.id);
-              }}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <div>
-        <form action="" onSubmit={(event) => handleSubmit(event)}>
+                {/* Delete Button UI */}
+                <button
+                  className="delete-btn"
+                  onClick={() => {
+                    handleDelete(product.id);
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="empty-message">No products found.</p>
+      )}
+      <div className="form-section">
+        <form
+          className="product-form"
+          action=""
+          onSubmit={(event) => handleSubmit(event)}
+        >
           {/* Add Product Nama*/}
-          <label htmlFor="">Product Name</label>
+          <label className="form-label" htmlFor="">
+            Product Name
+          </label>
           <input
+            className="form-input"
             onChange={(event) => {
               handleNameInput(event);
             }}
@@ -182,6 +212,7 @@ const App = () => {
           {/* Add Product Price */}
           <label htmlFor="">Product Price</label>
           <input
+            className="form-input"
             onChange={(event) => {
               handleProductPrice(event);
             }}
@@ -193,6 +224,7 @@ const App = () => {
           {/* Add Product Price */}
           <label htmlFor="">Product Stock</label>
           <input
+            className="form-input"
             onChange={(event) => {
               handleProductStock(event);
             }}
@@ -202,17 +234,10 @@ const App = () => {
           />
 
           {/* Button For Add Product */}
-          <button type="submit">Add Product</button>
+          <button className="add-btn" type="submit">
+            Add Product
+          </button>
         </form>
-      </div>
-
-      {/* Seach Box Input */}
-      <div>
-        <input
-          onChange={(event) => setSearchInput(event.target.value)}
-          placeholder="Seach Product Here"
-          type="text"
-        />
       </div>
     </div>
   );
