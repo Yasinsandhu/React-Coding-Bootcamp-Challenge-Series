@@ -242,7 +242,7 @@ A simple shopping cart where users can add products, manage quantities, and view
 
 # 10 - Product Inventory Manager
 
-- **Status:** In Progress
+- **Status:** COMPLETED 🟢
 
 ## Description
 
@@ -276,5 +276,35 @@ can manage products and track available stock.
 - Search products by name.🟢
 - Display total number of products.🟢
 - Display total available stock.🟢
+
+##
+
+# Challenge 11 — Notes Manager
+
+## Goal
+
+- **Status:** incomplete
+
+## Features
+
+- Add new notes
+- Display all notes
+- Delete notes
+- Edit existing notes
+- Search notes by title
+- Show an empty state when no notes exist
+
+## Concepts Practiced
+
+- Components and JSX
+- Props
+- useState
+- Controlled inputs
+- Event handlers
+- Arrays and objects
+- map() and filter()
+- Conditional rendering
+- Derived values
+- Functional state updates
 
 ##
