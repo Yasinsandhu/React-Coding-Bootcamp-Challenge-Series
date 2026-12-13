@@ -28,13 +28,16 @@ const productsData = [
   },
 ];
 
-// const [products, setProducts] = useState([])
-
 const App = () => {
+  // creating state holding our Product Data
+  const [products, setProducts] = useState(productsData);
+
+// 
+
   return (
     <div>
       <ul>
-        {productsData.map((product) => (
+        {products.map((product) => (
           <li key={product.id}>
             <p>{product.name}</p>
             <p>{product.price}</p>
@@ -43,17 +46,19 @@ const App = () => {
       </ul>
 
       <div>
-        {/* Add Product Nama */}
-        <label htmlFor="">Product Name</label>
-        <input type="text" placeholder="Type Product Name" />
-        {/* Add Product Price */}
-        <label htmlFor="">Product Price</label>
-        <input type="number" placeholder="Type Price" />
-        {/* Add Product Price */}
-        <label htmlFor="">Product Stock</label>
-        <input type="number" placeholder="Type Stock" />
-        {/* Button For Add Product */}
-        <button>Add Product</button>
+        <form action="">
+          {/* Add Product Nama */}
+          <label htmlFor="">Product Name</label>
+          <input type="text" placeholder="Type Product Name" />
+          {/* Add Product Price */}
+          <label htmlFor="">Product Price</label>
+          <input type="number" placeholder="Type Price" />
+          {/* Add Product Price */}
+          <label htmlFor="">Product Stock</label>
+          <input type="number" placeholder="Type Stock" />
+          {/* Button For Add Product */}
+          <button>Add Product</button>
+        </form>
       </div>
     </div>
   );
