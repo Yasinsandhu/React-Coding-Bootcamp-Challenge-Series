@@ -265,16 +265,16 @@ can manage products and track available stock.
 
 ## Requirements
 
-- Display all products.
-- Add a new product.
-- Each product should have an ID, name, price and stock.
-- Prevent empty product names.
-- Delete a product.
-- Increase product stock.
-- Decrease product stock.
-- Prevent stock from going below zero.
-- Search products by name.
-- Display total number of products.
-- Display total available stock.
+- Display all products.🟢
+- Add a new product.🟢
+- Each product should have an ID, name, price and stock.🟢
+- Prevent empty product names.🟢
+- Delete a product.🟢
+- Increase product stock.🟢
+- Decrease product stock.🟢
+- Prevent stock from going below zero.🟢
+- Search products by name.🟢
+- Display total number of products.🟢
+- Display total available stock.🟢
 
 ##

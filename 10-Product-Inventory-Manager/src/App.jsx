@@ -74,6 +74,8 @@ const App = () => {
           stock: Number(productStock),
         },
       ]);
+
+      // Empty Inbox after submittion
       setProductName("");
       setProductPrice("");
       setProductStock("");
@@ -107,11 +109,28 @@ const App = () => {
     );
   };
 
+  // Search State
+  const [searchInput, setSearchInput] = useState("");
+
+  //Handle Search Box
+  const filteredProducts = products.filter((item) =>
+    item.name.toLowerCase().includes(searchInput.toLowerCase()),
+  );
+
+  // Display total available stock.
+  const totalStock = products.reduce((acc, item) => {
+    return item.stock > 0 ? acc + item.stock : acc;
+  }, 0);
+
   return (
     <div>
+      <h3>Product Inventory Manager</h3>
+      {/* Total Number of Products */}
+      <p>Total Stock: {products.length}</p>
+      <p>Available Stock: {totalStock}</p>
       {/* Displaying products on page/UI */}
       <ul>
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <li key={product.id}>
             <p>{product.name}</p>
             <p>{product.price}</p>
@@ -185,6 +204,15 @@ const App = () => {
           {/* Button For Add Product */}
           <button type="submit">Add Product</button>
         </form>
+      </div>
+
+      {/* Seach Box Input */}
+      <div>
+        <input
+          onChange={(event) => setSearchInput(event.target.value)}
+          placeholder="Seach Product Here"
+          type="text"
+        />
       </div>
     </div>
   );
