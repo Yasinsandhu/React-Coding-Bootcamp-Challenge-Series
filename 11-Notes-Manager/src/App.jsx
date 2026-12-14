@@ -22,6 +22,8 @@ const myNotes = [
 const App = () => {
   // State to update notes
   const [notes, setNotes] = useState(myNotes);
+  // Edit State
+  const [editId, setEditId] = useState(null);
 
   // State and hanele for Note Title
   const [title, setTitle] = useState("");
@@ -42,11 +44,22 @@ const App = () => {
       alert("Please fill both fields");
       return;
     }
-    {
-      setNotes((prevNotes) => [
-        ...prevNotes,
-        { id: Date.now(), title: title, description: description },
-      ]);
+
+    if (editId !== null) {
+      const updatedNotes = notes.map((note) =>
+        note.id === editId
+          ? { ...note, title: title, description: description }
+          : note,
+      );
+      setNotes(updatedNotes);
+      setEditId(null);
+    } else {
+      {
+        setNotes((prevNotes) => [
+          ...prevNotes,
+          { id: Date.now(), title: title, description: description },
+        ]);
+      }
     }
     setTitle("");
     setDescription("");
@@ -61,7 +74,9 @@ const App = () => {
 
   // Handle Edit Button
   const handleEdit = (selectedNote) => {
-    
+    setTitle(selectedNote.title);
+    setDescription(selectedNote.description);
+    setEditId(selectedNote.id);
   };
 
   // Store for Note Title
@@ -86,7 +101,7 @@ const App = () => {
             {/* Edit Button */}
             <button
               onClick={() => {
-                handleEdit(note.id);
+                handleEdit(note);
               }}
             >
               ✏️
@@ -124,7 +139,9 @@ const App = () => {
             id=""
           ></textarea>
           {/* Add Button */}
-          <button type="submit">Add Notes</button>
+          <button type="submit">
+            {editId !== null ? "Update" : "Add Note"}
+          </button>
         </form>
       </div>
     </div>
