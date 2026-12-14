@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "./App.css";
 // Notes Data
 const myNotes = [
   {
@@ -24,6 +24,8 @@ const App = () => {
   const [notes, setNotes] = useState(myNotes);
   // Edit State
   const [editId, setEditId] = useState(null);
+  // Search State
+  const [searchTerm, setSearchTerm] = useState("");
 
   // State and hanele for Note Title
   const [title, setTitle] = useState("");
@@ -54,12 +56,10 @@ const App = () => {
       setNotes(updatedNotes);
       setEditId(null);
     } else {
-      {
-        setNotes((prevNotes) => [
-          ...prevNotes,
-          { id: Date.now(), title: title, description: description },
-        ]);
-      }
+      setNotes((prevNotes) => [
+        ...prevNotes,
+        { id: Date.now(), title: title, description: description },
+      ]);
     }
     setTitle("");
     setDescription("");
@@ -79,48 +79,83 @@ const App = () => {
     setEditId(selectedNote.id);
   };
 
-  // Store for Note Title
+  // Search logic using filter
+  const filteredNotes = notes.filter((note) =>
+    note.title.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase()),
+  );
+
   return (
-    <div>
-      <h3>Notes Manager</h3>
+    <div className="notes-app">
+      <h3 className="app-title">Notes Manager</h3>
+
+      {/* Total Notes */}
+      <span className="total-notes">Total Notes: {notes.length}</span>
+
+      {/* Search Box */}
+      <span className="search-wrapper">
+        <input
+          className="search-input"
+          value={searchTerm}
+          onChange={(event) => {
+            setSearchTerm(event.target.value);
+          }}
+          type="text"
+          placeholder="Search"
+        />
+      </span>
 
       {/* Display Notes on page */}
-      <ul>
-        {notes.map((note) => (
-          <li key={note.id}>
-            <p>{note.title}</p>
-            <p>{note.description}</p>
-            {/* Delete Button */}
-            <button
-              onClick={() => {
-                handleDelete(note.id);
-              }}
-            >
-              🗑️
-            </button>
-            {/* Edit Button */}
-            <button
-              onClick={() => {
-                handleEdit(note);
-              }}
-            >
-              ✏️
-            </button>
-          </li>
-        ))}
-      </ul>
+      {filteredNotes.length > 0 ? (
+        <ul className="notes-list">
+          {filteredNotes.map((note) => (
+            <li className="note-card" key={note.id}>
+              <p className="note-title">{note.title}</p>
+              <p className="note-description">{note.description}</p>
+
+              <div className="note-actions">
+                {/* Delete Button */}
+                <button
+                  className="delete-btn"
+                  onClick={() => {
+                    handleDelete(note.id);
+                  }}
+                >
+                  🗑️
+                </button>
+                {/* Edit Button */}
+                <button
+                  className="edit-btn"
+                  onClick={() => {
+                    handleEdit(note);
+                  }}
+                >
+                  ✏️
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : notes.length === 0 ? (
+        "Create Your First Note"
+      ) : (
+        <span className="empty-state">No matching notes found.</span>
+      )}
 
       {/* Input fields */}
-      <div>
+      <div className="note-form-card">
         <form
+          className="note-form"
           action=""
           onSubmit={(event) => {
             handleSubmit(event);
           }}
         >
           {/* Add Title */}
-          <label htmlFor="">Note Title</label>
+          <label className="form-label" htmlFor="">
+            Note Title
+          </label>
           <input
+            className="form-input"
             value={title}
             onChange={(event) => {
               handleTitle(event);
@@ -129,8 +164,11 @@ const App = () => {
             type="text"
           />
           {/* Add Description */}
-          <label htmlFor="">Note Description</label>
+          <label className="form-label" htmlFor="">
+            Note Description
+          </label>
           <textarea
+            className="form-textarea"
             value={description}
             onChange={(event) => {
               handleTextArea(event);
@@ -139,7 +177,7 @@ const App = () => {
             id=""
           ></textarea>
           {/* Add Button */}
-          <button type="submit">
+          <button className="submit-btn" type="submit">
             {editId !== null ? "Update" : "Add Note"}
           </button>
         </form>

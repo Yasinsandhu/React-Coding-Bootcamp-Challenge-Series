@@ -283,7 +283,7 @@ can manage products and track available stock.
 
 ## Goal
 
-- **Status:** incomplete
+- **Status:** COMPLETED 🟢
 
 ## Features
 
