@@ -30,13 +30,39 @@ const App = () => {
   };
 
   // State and handle for Textarea
-  const [textarea, setTextarea] = useState("");
+  const [description, setDescription] = useState("");
   const handleTextArea = (event) => {
-    setTextarea(event.target.value);
+    setDescription(event.target.value);
   };
 
-  // State for Description
-  const [description, setDescription] = useState("");
+  // Handle Add/Submit
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!title.trim() || !description.trim()) {
+      alert("Please fill both fields");
+      return;
+    }
+    {
+      setNotes((prevNotes) => [
+        ...prevNotes,
+        { id: Date.now(), title: title, description: description },
+      ]);
+    }
+    setTitle("");
+    setDescription("");
+  };
+
+  // Delete Button
+  const handleDelete = (selectedNote) => {
+    setNotes((prevNotes) =>
+      prevNotes.filter((note) => note.id !== selectedNote),
+    );
+  };
+
+  // Handle Edit Button
+  const handleEdit = (selectedNote) => {
+    
+  };
 
   // Store for Note Title
   return (
@@ -49,32 +75,57 @@ const App = () => {
           <li key={note.id}>
             <p>{note.title}</p>
             <p>{note.description}</p>
+            {/* Delete Button */}
+            <button
+              onClick={() => {
+                handleDelete(note.id);
+              }}
+            >
+              🗑️
+            </button>
+            {/* Edit Button */}
+            <button
+              onClick={() => {
+                handleEdit(note.id);
+              }}
+            >
+              ✏️
+            </button>
           </li>
         ))}
       </ul>
 
       {/* Input fields */}
       <div>
-        {/* Add Title */}
-        <label htmlFor="">Note Title</label>
-        <input
-          onChange={(event) => {
-            handleTitle(event);
+        <form
+          action=""
+          onSubmit={(event) => {
+            handleSubmit(event);
           }}
-          placeholder="Type Here"
-          type="text"
-        />
-        {/* Add Description */}
-        <label htmlFor="">Note Description</label>
-        <textarea
-          onChange={(event) => {
-            handleTextArea(event);
-          }}
-          name=""
-          id=""
-        ></textarea>
-        {/* Add Button */}
-        <button>Add Notes</button>
+        >
+          {/* Add Title */}
+          <label htmlFor="">Note Title</label>
+          <input
+            value={title}
+            onChange={(event) => {
+              handleTitle(event);
+            }}
+            placeholder="Type Here"
+            type="text"
+          />
+          {/* Add Description */}
+          <label htmlFor="">Note Description</label>
+          <textarea
+            value={description}
+            onChange={(event) => {
+              handleTextArea(event);
+            }}
+            name=""
+            id=""
+          ></textarea>
+          {/* Add Button */}
+          <button type="submit">Add Notes</button>
+        </form>
       </div>
     </div>
   );
