@@ -308,3 +308,54 @@ can manage products and track available stock.
 - Functional state updates
 
 ##
+
+# Challenge 12 — Employee Management Dashboard
+
+## Goal 
+Build an Employee Management Dashboard
+
+- **Status:** Incomplete
+
+## Features
+
+- Display all employees
+- Add new employees
+- Edit employee details
+- Delete employees
+- Search employees by name
+- Filter employees by department
+- Show active/inactive employee status
+- Calculate total employees
+- Calculate active employees
+
+## Employee Data
+
+Each employee should have:
+
+- id
+- name
+- role
+- department
+- salary
+- isActive
+
+## Concepts Practiced
+
+- Components and JSX
+- Props
+- useState
+- Controlled inputs
+- Event handlers
+- Arrays and objects
+- map() and filter()
+- Conditional rendering
+- Derived values
+- Functional state updates
+
+## Restrictions
+
+- No useEffect
+- No localStorage
+- No additional React hooks
+
+##
