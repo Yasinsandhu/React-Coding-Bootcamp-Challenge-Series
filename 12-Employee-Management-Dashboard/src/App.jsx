@@ -43,39 +43,59 @@ const employeesList = [
   },
 ];
 
-// const [employees, setEmployee] = useState([]);
-
-const [name, setName] = useState("");
-const [role, setRole] = useState("");
-const [department, setDepartment] = useState("");
-const [salary, setSalary] = useState("");
-
-// Handle for name
-const handleName = (event) => {
-  setName(event.target.name);
-};
-
-// Handle for Role
-const handleRole = (event) => {
-  setRole(event.target.value);
-};
-
-// Handle for Department
-const handleDepartment = (event) => {
-  setDepartment(event.target.value);
-};
-
-// Handle for Salary
-const handleSalary = (event) => {
-  setSalary(event.target.value);
-};
-
-// Handle Submit
-const handleSubmit = (event) => {
-  event.preventDefault();
-  
-};
 const App = () => {
+  const [employees, setEmployee] = useState(employeesList);
+
+  // States
+  const [name, setName] = useState("");
+  const [role, setRole] = useState("");
+  const [department, setDepartment] = useState("");
+  const [salary, setSalary] = useState("");
+
+  // Handle for name
+  const handleName = (event) => {
+    setName(event.target.value);
+  };
+
+  // Handle for Role
+  const handleRole = (event) => {
+    setRole(event.target.value);
+  };
+
+  // Handle for Department
+  const handleDepartment = (event) => {
+    setDepartment(event.target.value);
+  };
+
+  // Handle for Salary
+  const handleSalary = (event) => {
+    setSalary(event.target.value);
+  };
+
+  // Handle Submit
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!name.trim() || !role.trim || !department.trim() || !salary.trim()) {
+      alert("Please fill all fields");
+      return;
+    }
+    setEmployee((prevEmployee) => [
+      ...prevEmployee,
+      {
+        id: Date.now(),
+        name: name,
+        role: role,
+        department: department,
+        salary: salary,
+        isActive: true,
+      },
+    ]);
+    setName("");
+    setRole("");
+    setDepartment("");
+    setSalary("");
+  };
+
   return (
     <div>
       <span>
@@ -143,7 +163,7 @@ const App = () => {
 
       <div>
         <ul>
-          {employeesList.map((employee) => (
+          {employees.map((employee) => (
             <li key={employee.id}>
               <p>{employee.name}</p>
               <p>{employee.role}</p>
@@ -152,6 +172,8 @@ const App = () => {
               <p>
                 Status: {employee.isActive === true ? "Active" : "Not Active"}
               </p>
+              {/* Edit Button */}
+              <button>Edit</button>
             </li>
           ))}
         </ul>
