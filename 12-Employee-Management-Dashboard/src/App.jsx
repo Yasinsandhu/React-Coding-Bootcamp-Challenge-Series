@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState } from "react";
 
 const employeesList = [
   {
@@ -52,6 +52,7 @@ const App = () => {
   const [department, setDepartment] = useState("");
   const [salary, setSalary] = useState("");
   const [editId, setEditId] = useState(null);
+  const [search, setSearchTerm] = useState("");
 
   // Handle for name
   const handleName = (event) => {
@@ -131,14 +132,35 @@ const App = () => {
     setSalary("");
   };
 
+  // Search logic
+  const filteredEmployees = employees.filter((employee) =>
+    employee.name.toLowerCase().includes(search.toLowerCase()),
+  );
+
   return (
     <div>
+      {/* Main Heading/Title */}
       <span>
         <h1>Employee Management Dashboard</h1>
       </span>
 
+      {/* Search Input */}
+      <span>
+        <input
+          value={search}
+          onChange={(event) => {
+            setSearchTerm(event.target.value);
+          }}
+          type="text"
+          placeholder="Search"
+        />
+      </span>
+
       <section>
+        {/* Sub Heading/Title */}
         <h3>Add Employee</h3>
+
+        {/* Form to add new employee */}
         <form
           onSubmit={(event) => {
             handleSubmit(event);
@@ -200,7 +222,7 @@ const App = () => {
 
       <div>
         <ul>
-          {employees.map((employee) => (
+          {filteredEmployees.map((employee) => (
             <li key={employee.id}>
               <p>{employee.name}</p>
               <p>{employee.role}</p>
