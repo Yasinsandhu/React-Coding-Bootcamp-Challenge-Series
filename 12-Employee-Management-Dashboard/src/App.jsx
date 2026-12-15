@@ -44,13 +44,14 @@ const employeesList = [
 ];
 
 const App = () => {
-  const [employees, setEmployee] = useState(employeesList);
+  const [employees, setEmployees] = useState(employeesList);
 
   // States
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [department, setDepartment] = useState("");
   const [salary, setSalary] = useState("");
+  const [editId, setEditId] = useState(null);
 
   // Handle for name
   const handleName = (event) => {
@@ -72,24 +73,58 @@ const App = () => {
     setSalary(event.target.value);
   };
 
+  // Handle for Delete
+  const handleDelete = (idToDelete) => {
+    setEmployees((prevEmployee) =>
+      prevEmployee.filter((employee) => employee.id !== idToDelete),
+    );
+  };
+
+  // Handle for Edit
+  const handleEdit = (idToEdit) => {
+    setName(idToEdit.name);
+    setRole(idToEdit.role);
+    setDepartment(idToEdit.department);
+    setSalary(String(idToEdit.salary));
+    setEditId(idToEdit.id);
+  };
+
   // Handle Submit
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!name.trim() || !role.trim || !department.trim() || !salary.trim()) {
+    if (!name.trim() || !role.trim() || !department.trim() || !salary.trim()) {
       alert("Please fill all fields");
       return;
     }
-    setEmployee((prevEmployee) => [
-      ...prevEmployee,
-      {
-        id: Date.now(),
-        name: name,
-        role: role,
-        department: department,
-        salary: salary,
-        isActive: true,
-      },
-    ]);
+    // Edit logic
+    if (editId !== null) {
+      const updatedEmployees = employees.map((employee) =>
+        employee.id === editId
+          ? {
+              ...employee,
+              name: name,
+              role: role,
+              department: department,
+              salary: salary,
+            }
+          : employee,
+      );
+      setEmployees(updatedEmployees);
+      setEditId(null);
+    } else {
+      //Submit logic/Adding new
+      setEmployees((prevEmployee) => [
+        ...prevEmployee,
+        {
+          id: Date.now(),
+          name: name,
+          role: role,
+          department: department,
+          salary: salary,
+          isActive: true,
+        },
+      ]);
+    }
     setName("");
     setRole("");
     setDepartment("");
@@ -156,7 +191,9 @@ const App = () => {
 
           {/* Add Button */}
           <span>
-            <button>Add Employee</button>
+            <button type="submit">
+              {editId !== null ? "Update" : "Add Employee"}{" "}
+            </button>
           </span>
         </form>
       </section>
@@ -173,7 +210,10 @@ const App = () => {
                 Status: {employee.isActive === true ? "Active" : "Not Active"}
               </p>
               {/* Edit Button */}
-              <button>Edit</button>
+              <button onClick={() => handleEdit(employee)}>Edit</button>
+
+              {/* Delete Button */}
+              <button onClick={() => handleDelete(employee.id)}>Delete</button>
             </li>
           ))}
         </ul>
