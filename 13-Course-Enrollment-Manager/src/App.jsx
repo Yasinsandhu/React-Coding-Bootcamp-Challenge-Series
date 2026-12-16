@@ -48,6 +48,7 @@ const App = () => {
   //  States
   const [courses, setCourses] = useState(coursesData);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
   //Handle Enroll
   const handleEnroll = (idToEnroll) => {
@@ -104,6 +105,26 @@ const App = () => {
             placeholder="Search"
             type="text"
           />
+        </div>
+      </section>
+
+      {/* Category Section */}
+      <section>
+        {/* filter / selector */}
+        <div>
+          <select
+            onChange={(event) => setSelectedCategory(event.target.value)}
+            value={selectedCategory}
+            name=""
+            id=""
+          >
+            <option value="All">All</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Design">Design</option>
+            <option value="Backend">Backend</option>
+            <option value="Programming">Programming</option>
+          </select>
         </div>
       </section>
 
