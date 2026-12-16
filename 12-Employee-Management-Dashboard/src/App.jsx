@@ -1,4 +1,4 @@
-import { use, useState } from "react";
+import { useState } from "react";
 
 const employeesList = [
   {
@@ -53,6 +53,7 @@ const App = () => {
   const [salary, setSalary] = useState("");
   const [editId, setEditId] = useState(null);
   const [search, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
   // Handle for name
   const handleName = (event) => {
@@ -106,7 +107,7 @@ const App = () => {
               name: name,
               role: role,
               department: department,
-              salary: salary,
+              salary: Number(salary),
             }
           : employee,
       );
@@ -121,7 +122,7 @@ const App = () => {
           name: name,
           role: role,
           department: department,
-          salary: salary,
+          salary: Number(salary),
           isActive: true,
         },
       ]);
@@ -133,8 +134,22 @@ const App = () => {
   };
 
   // Search logic
-  const filteredEmployees = employees.filter((employee) =>
+  const searchedEmployees = employees.filter((employee) =>
     employee.name.toLowerCase().includes(search.toLowerCase()),
+  );
+
+  // Filter by Categories
+  const filteredEmployees = searchedEmployees.filter((employee) => {
+    if (selectedCategory === "All") {
+      return true;
+    }
+    return employee.department === selectedCategory;
+  });
+
+  // Active Employees
+  const activeEmployees = employees.reduce(
+    (count, employee) => (employee.isActive ? count + 1 : count),
+    0,
   );
 
   return (
@@ -144,21 +159,54 @@ const App = () => {
         <h1>Employee Management Dashboard</h1>
       </span>
 
-      {/* Search Input */}
-      <span>
-        <input
-          value={search}
-          onChange={(event) => {
-            setSearchTerm(event.target.value);
-          }}
-          type="text"
-          placeholder="Search"
-        />
-      </span>
+      {/* Section About Total*/}
+      <section>
+        {/* Total Employees */}
+        <span>
+          {" "}
+          <h5>Total Employees:</h5> <p>{employees.length}</p>
+        </span>
+
+        {/* Total Active Employees*/}
+        <span>
+          <h5>Active Employees</h5>
+          <p>
+            {activeEmployees
+              ? `Active Employees are: ${activeEmployees}`
+              : "None is Active"}
+          </p>
+        </span>
+      </section>
+
+      {/* Search and Filter Section */}
+      <section>
+        {/* Search Input */}
+        <span>
+          <input
+            value={search}
+            onChange={(event) => {
+              setSearchTerm(event.target.value);
+            }}
+            type="text"
+            placeholder="Search"
+          />
+        </span>
+
+        {/* Drop down for Filter */}
+        <span>
+          <select onChange={(event) => setSelectedCategory(event.target.value)}>
+            <option value="All">All</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Management">Management</option>
+            <option value="Quality Assurance">Quality Assurance</option>
+          </select>
+        </span>
+      </section>
 
       <section>
         {/* Sub Heading/Title */}
-        <h3>Add Employee</h3>
+        <h3>{editId !== null ? "Update Employee" : "Add Employee"}</h3>
 
         {/* Form to add new employee */}
         <form
@@ -220,14 +268,16 @@ const App = () => {
         </form>
       </section>
 
+      {/* Display Employeess  */}
       <div>
         <ul>
           {filteredEmployees.map((employee) => (
             <li key={employee.id}>
+              <span>{employee.isActive ? "🟢" : "🔴"}</span>
               <p>{employee.name}</p>
               <p>{employee.role}</p>
               <p>Department: {employee.department}</p>
-              <p>Salary: {employee.salary}</p>
+              <p>Salary: {Number(employee.salary)}</p>
               <p>
                 Status: {employee.isActive === true ? "Active" : "Not Active"}
               </p>
