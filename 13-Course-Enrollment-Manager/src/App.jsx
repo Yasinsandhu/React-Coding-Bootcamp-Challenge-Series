@@ -47,6 +47,7 @@ const coursesData = [
 const App = () => {
   //  States
   const [courses, setCourses] = useState(coursesData);
+  const [searchTerm, setSearchTerm] = useState("");
 
   //Handle Enroll
   const handleEnroll = (idToEnroll) => {
@@ -63,6 +64,11 @@ const App = () => {
   const totalEnrolledCourses = courses.filter(
     (course) => course.isEnrolled === true,
   ).length;
+
+  // Search
+  const searchedCourse = courses.filter((prevCourse) =>
+    prevCourse.title.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   return (
     <div>
@@ -86,10 +92,25 @@ const App = () => {
         </div>
       </section>
 
+      {/* Search Section */}
+      <section>
+        {/* Search Input */}
+        <div>
+          <label htmlFor="course-search">Search</label>
+          <input
+            id="course-search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Search"
+            type="text"
+          />
+        </div>
+      </section>
+
       {/* Display Section */}
       <section>
         <ul>
-          {courses.map((course) => (
+          {searchedCourse.map((course) => (
             <li key={course.id}>
               <p>{course.title}</p>
               <p>Instructor: {course.instructor}</p>
