@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 const employeesList = [
   {
@@ -54,6 +55,7 @@ const App = () => {
   const [editId, setEditId] = useState(null);
   const [search, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  // const [isOn, setOn] = useState(false);
 
   // Handle for name
   const handleName = (event) => {
@@ -152,23 +154,34 @@ const App = () => {
     0,
   );
 
+  // Handle Toggle
+  const handleToggle = (idToToggle) => {
+    setEmployees((prev) =>
+      prev.map((employee) =>
+        employee.id === idToToggle
+          ? { ...employee, isActive: !employee.isActive }
+          : employee,
+      ),
+    );
+  };
+
   return (
-    <div>
+    <div className="dashboard">
       {/* Main Heading/Title */}
-      <span>
+      <span className="dashboard-header">
         <h1>Employee Management Dashboard</h1>
       </span>
 
       {/* Section About Total*/}
-      <section>
+      <section className="stats-section">
         {/* Total Employees */}
-        <span>
+        <span className="stat-card">
           {" "}
           <h5>Total Employees:</h5> <p>{employees.length}</p>
         </span>
 
         {/* Total Active Employees*/}
-        <span>
+        <span className="stat-card">
           <h5>Active Employees</h5>
           <p>
             {activeEmployees
@@ -179,10 +192,11 @@ const App = () => {
       </section>
 
       {/* Search and Filter Section */}
-      <section>
+      <section className="toolbar">
         {/* Search Input */}
         <span>
           <input
+            className="search-input"
             value={search}
             onChange={(event) => {
               setSearchTerm(event.target.value);
@@ -194,7 +208,10 @@ const App = () => {
 
         {/* Drop down for Filter */}
         <span>
-          <select onChange={(event) => setSelectedCategory(event.target.value)}>
+          <select
+            className="filter-select"
+            onChange={(event) => setSelectedCategory(event.target.value)}
+          >
             <option value="All">All</option>
             <option value="Engineering">Engineering</option>
             <option value="Design">Design</option>
@@ -204,12 +221,13 @@ const App = () => {
         </span>
       </section>
 
-      <section>
+      <section className="form-section">
         {/* Sub Heading/Title */}
         <h3>{editId !== null ? "Update Employee" : "Add Employee"}</h3>
 
         {/* Form to add new employee */}
         <form
+          className="employee-form"
           onSubmit={(event) => {
             handleSubmit(event);
           }}
@@ -218,6 +236,7 @@ const App = () => {
           {/* Name */}
           <label htmlFor="">Name</label>
           <input
+            className="form-input"
             value={name}
             onChange={(event) => {
               handleName(event);
@@ -229,6 +248,7 @@ const App = () => {
           {/* Role */}
           <label htmlFor="">Role</label>
           <input
+            className="form-input"
             value={role}
             onChange={(event) => {
               handleRole(event);
@@ -240,6 +260,7 @@ const App = () => {
           {/* Designation */}
           <label htmlFor="">Department</label>
           <input
+            className="form-input"
             value={department}
             onChange={(event) => {
               handleDepartment(event);
@@ -251,6 +272,7 @@ const App = () => {
           {/* Salary */}
           <label htmlFor="">Salary</label>
           <input
+            className="form-input"
             value={salary}
             onChange={(event) => {
               handleSalary(event);
@@ -260,8 +282,8 @@ const App = () => {
           />
 
           {/* Add Button */}
-          <span>
-            <button type="submit">
+          <span className="form-button-wrapper">
+            <button className="submit-btn" type="submit">
               {editId !== null ? "Update" : "Add Employee"}{" "}
             </button>
           </span>
@@ -269,23 +291,48 @@ const App = () => {
       </section>
 
       {/* Display Employeess  */}
-      <div>
-        <ul>
+      <div className="employees-section">
+        <ul className="employee-list">
           {filteredEmployees.map((employee) => (
-            <li key={employee.id}>
-              <span>{employee.isActive ? "🟢" : "🔴"}</span>
-              <p>{employee.name}</p>
-              <p>{employee.role}</p>
-              <p>Department: {employee.department}</p>
-              <p>Salary: {Number(employee.salary)}</p>
-              <p>
+            <li className="employee-row" key={employee.id}>
+              <span className="employee-indicator">
+                {employee.isActive ? "🟢" : "🔴"}
+              </span>
+              <p className="employee-name">{employee.name}</p>
+              <p className="employee-role">{employee.role}</p>
+              <p className="employee-department">
+                Department: {employee.department}
+              </p>
+              <p className="employee-salary">
+                Salary: {Number(employee.salary)}
+              </p>
+              <p className="employee-status">
                 Status: {employee.isActive === true ? "Active" : "Not Active"}
               </p>
+
               {/* Edit Button */}
-              <button onClick={() => handleEdit(employee)}>Edit</button>
+              <button className="edit-btn" onClick={() => handleEdit(employee)}>
+                Edit
+              </button>
 
               {/* Delete Button */}
-              <button onClick={() => handleDelete(employee.id)}>Delete</button>
+              <button
+                className="delete-btn"
+                onClick={() => handleDelete(employee.id)}
+              >
+                Delete
+              </button>
+
+              {/* Toggle Status */}
+              <label className="switch">
+                <input
+                  checked={employee.isActive}
+                  onClick={() => handleToggle(employee.id)}
+                  type="checkbox"
+                  id="myToggle"
+                />
+                <span className="slider"></span>
+              </label>
             </li>
           ))}
         </ul>

@@ -311,10 +311,11 @@ can manage products and track available stock.
 
 # Challenge 12 — Employee Management Dashboard
 
-## Goal 
+## Goal
+
 Build an Employee Management Dashboard
 
-- **Status:** Incomplete
+- **Status:** COMPLETED 🟢
 
 ## Features
 
@@ -359,3 +360,64 @@ Each employee should have:
 - No additional React hooks
 
 ##
+
+# Challenge 13 — Course Enrollment Manager
+
+## Goal
+
+Build a Course Enrollment Manager
+
+**Status:** Incomplete
+
+## Features
+
+- Display available courses
+- Enroll in a course
+- Unenroll from a course
+- Search courses by name
+- Filter courses by category
+- Display total courses
+- Display enrolled courses count
+- Display enrolled courses separately
+- Show empty states
+
+## Course Data
+
+Each course should have:
+
+- id
+- title
+- instructor
+- category
+- price
+- isEnrolled
+
+## Components
+
+- App
+- CourseCard
+- CourseList
+- EnrollmentSummary
+
+## Concepts Practiced
+
+- Components
+- Props
+- Import and Export
+- useState
+- Event handlers
+- Parent-child communication
+- Lifting state up
+- Arrays and objects
+- map() and filter()
+- Conditional rendering
+- Derived values
+- Functional state updates
+
+## Restrictions
+
+- No useEffect
+- No localStorage
+- No additional React hooks
+
+## 
