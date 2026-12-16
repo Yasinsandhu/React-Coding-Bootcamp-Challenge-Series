@@ -71,6 +71,14 @@ const App = () => {
     prevCourse.title.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
+  // Category selector/filter
+  const filteredCourse = searchedCourse.filter((course) => {
+    if (selectedCategory === "All") {
+      return true;
+    }
+    return course.category === selectedCategory;
+  });
+
   return (
     <div>
       {/* Main Heading */}
@@ -131,7 +139,7 @@ const App = () => {
       {/* Display Section */}
       <section>
         <ul>
-          {searchedCourse.map((course) => (
+          {filteredCourse.map((course) => (
             <li key={course.id}>
               <p>{course.title}</p>
               <p>Instructor: {course.instructor}</p>
