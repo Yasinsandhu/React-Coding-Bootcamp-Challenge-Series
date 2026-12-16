@@ -59,11 +59,32 @@ const App = () => {
     );
   };
 
+  // Total Enrolled Courses
+  const totalEnrolledCourses = courses.filter(
+    (course) => course.isEnrolled === true,
+  ).length;
+
   return (
     <div>
+      {/* Main Heading */}
       <span>
         <h2>Course Manager</h2>
       </span>
+
+      {/* Total Section */}
+      <section>
+        {/* Total Enroll Count */}
+        <div>
+          <h4>Enrolled Courses</h4>
+          <h3>{totalEnrolledCourses}</h3>
+        </div>
+
+        {/* Total Courses */}
+        <div>
+          <h4>Total Courses</h4>
+          <h3>{courses.length}</h3>
+        </div>
+      </section>
 
       {/* Display Section */}
       <section>
