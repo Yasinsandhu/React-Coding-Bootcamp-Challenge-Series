@@ -161,6 +161,10 @@ const App = () => {
 
       {/* Display Section */}
       <section>
+        {/* Heading */}
+        <h3>All Courses</h3>
+
+        
         {filteredCourse.length <= 0 ? (
           "No courses found!"
         ) : (
