@@ -1,10 +1,11 @@
 const CourseCard = ({ course, handleEnroll }) => {
   return (
     <div>
-      <p>{course.title}</p>
-      <p>{course.instructor}</p>
-      <p>{course.category}</p>
-      <p>{course.price}</p>
+      <h3>{course.title}</h3>
+
+      <p>Instructor: {course.instructor}</p>
+      <p>Category: {course.category}</p>
+      <p>Price: Rs. {course.price}</p>
 
       <button onClick={() => handleEnroll(course.id)}>
         {course.isEnrolled ? "Unenroll" : "Enroll"}
@@ -12,4 +13,5 @@ const CourseCard = ({ course, handleEnroll }) => {
     </div>
   );
 };
+
 export default CourseCard;
