@@ -79,6 +79,8 @@ const App = () => {
     return course.category === selectedCategory;
   });
 
+  const myEnrolledCourses = courses.filter((course) => course.isEnrolled);
+
   return (
     <div>
       {/* Main Heading */}
@@ -123,8 +125,8 @@ const App = () => {
           <select
             onChange={(event) => setSelectedCategory(event.target.value)}
             value={selectedCategory}
-            name=""
-            id=""
+            name="category"
+            id="category-filter"
           >
             <option value="All">All</option>
             <option value="Web Development">Web Development</option>
@@ -136,23 +138,48 @@ const App = () => {
         </div>
       </section>
 
+      {/* My Enrolled Courses Section */}
+      <section>
+        <div>
+          <h3>My Enrolled Courses</h3>
+
+          {/* Display enrolled course if exists */}
+          {myEnrolledCourses.length <= 0 ? (
+            "You haven't enrolled in any course yet."
+          ) : (
+            <ul>
+              {myEnrolledCourses.map((enrolledCourse) => (
+                <li key={enrolledCourse.id}>
+                  <p>{enrolledCourse.title}</p>
+                  <p>{enrolledCourse.instructor}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
       {/* Display Section */}
       <section>
-        <ul>
-          {filteredCourse.map((course) => (
-            <li key={course.id}>
-              <p>{course.title}</p>
-              <p>Instructor: {course.instructor}</p>
-              <p>Category: {course.category}</p>
-              <p>Price: {course.price}</p>
+        {filteredCourse.length <= 0 ? (
+          "No courses found!"
+        ) : (
+          <ul>
+            {filteredCourse.map((course) => (
+              <li key={course.id}>
+                <p>{course.title}</p>
+                <p>Instructor: {course.instructor}</p>
+                <p>Category: {course.category}</p>
+                <p>Price: {course.price}</p>
 
-              {/* Enroll Button */}
-              <button onClick={() => handleEnroll(course.id)}>
-                {course.isEnrolled ? "Unenroll" : "Enroll"}
-              </button>
-            </li>
-          ))}
-        </ul>
+                {/* Enroll Button */}
+                <button onClick={() => handleEnroll(course.id)}>
+                  {course.isEnrolled ? "Unenroll" : "Enroll"}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
